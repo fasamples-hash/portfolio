@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Portfólio Fabiano Soares</title>
+<style>
+:root{
+  --void:#050508; --glow1:#121521; --glow2:#090a10; --foil:#1e232f;
+  --ink1:#1c0a34; --ink2:#5c262a; --ink3:#941c52; --stamp:#7cbc54;
+  --paper:#f4f1ea; --paper2:#ebe6da; --black:#0a0a0b; --white:#fff;
+  --kalunga-blue:#0b4fd6; --kalunga-orange:#ff6a00;
+  --fast-yellow:#ffd400; --fast-red:#e30613;
+  --cactus-green:#0a3524; --cactus-deep:#06231a; --gold:#c9a86a;
+  --text:#141414; --muted:#55524c; --line:#d8d2c4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--text);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+
+/* ===== HERO STAGE ===== */
+.stage{position:relative;min-height:100svh;background:var(--void);overflow:hidden;display:flex;flex-direction:column}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 90% 65% at 50% 38%,var(--glow1) 0%,var(--glow2) 58%,var(--void) 100%);pointer-events:none}
+#cloth{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cloth.grabbing{cursor:grabbing}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.44;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E")}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 120% 100% at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.poster{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at 30% 30%,#2a3040,#12141d 60%,#050508);color:#cfd4e2;font-family:"Courier New",monospace;letter-spacing:.25em;text-align:center;padding:24px}
+.stage.no-webgl #cloth{display:none}
+.stage.no-webgl .poster{display:flex}
+.hero-ui{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:22px clamp(18px,4vw,52px) 26px;pointer-events:none;color:#f2f2f0}
+.hero-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:"Courier New",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#b9bdc9}
+.hero-top a{pointer-events:auto;min-height:36px;display:inline-flex;align-items:center;text-decoration:none;border-bottom:1px dashed rgba(255,255,255,.4)}
+.hero-bottom{max-width:900px}
+.hero-bottom h1{margin:0;font-size:clamp(44px,9.5vw,118px);line-height:.92;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 4px 34px rgba(0,0,0,.65)}
+.hero-bottom h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px #f2f2f0}
+.hero-role{margin:16px 0 0;font-size:clamp(16px,2.4vw,24px);font-weight:700}
+.hero-sub{margin:8px 0 0;color:#c6c9d2;font-size:15px;max-width:520px;line-height:1.55}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;pointer-events:auto}
+.hero-tags a{min-height:38px;display:inline-flex;align-items:center;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:999px;text-decoration:none;font-size:13px;font-weight:700;background:rgba(5,5,8,.45);backdrop-filter:blur(4px)}
+.hero-tags a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ===== SHARED ===== */
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+section{position:relative}
+.sec-pad{padding:clamp(56px,9vw,104px) 0}
+h2{font-size:clamp(30px,5.4vw,56px);line-height:1.02;margin:0;font-weight:900;letter-spacing:-.01em}
+h3{margin:0}
+p{line-height:1.65}
+.dashed{outline:1.5px dashed rgba(20,20,20,.45);outline-offset:6px}
+.divider{background:var(--black);color:#fff;padding:clamp(44px,7vw,76px) 0}
+.divider .k{font-family:"Courier New",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 12px}
+.divider h2{text-transform:uppercase}
+.divider p{color:#bdbdbd;max-width:560px;margin:14px 0 0}
+.c-blue{color:#6ea8ff}.c-orange{color:#ff8a3d}.c-yellow{color:var(--fast-yellow)}.c-green{color:#7fd6a8}.c-gold{color:var(--gold)}
+
+/* ===== INTRO ===== */
+.intro{background:var(--paper);background-image:radial-gradient(rgba(0,0,0,.055) 1px,transparent 1px);background-size:22px 22px}
+.intro-grid{display:grid;grid-template-columns:300px 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.mono-card{background:var(--black);color:#fff;padding:26px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.mono-card .fs{font-size:84px;font-weight:900;line-height:1}
+.mono-card .loc{font-family:"Courier New",monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bdbdbd;line-height:1.9}
+.intro p.lead{font-size:clamp(19px,2.6vw,26px);line-height:1.5;font-weight:700;margin:0 0 18px}
+.intro p{color:#33312c;max-width:640px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.fact{border-top:3px solid var(--black);padding-top:12px}
+.fact b{display:block;font-size:30px}
+.fact span{font-size:13px;color:var(--muted)}
+
+/* ===== CONTENTS ===== */
+.contents{background:var(--paper2);border-top:1px solid var(--line)}
+.contents ol{list-style:none;margin:34px 0 0;padding:0}
+.contents li{border-top:1px solid #c9c2b0}
+.contents a{display:flex;align-items:baseline;gap:18px;padding:20px 6px;min-height:56px;text-decoration:none}
+.contents a:hover{background:rgba(255,255,255,.55)}
+.contents .n{font-family:"Courier New",monospace;font-weight:700;font-size:15px}
+.contents .t{font-size:clamp(19px,3vw,28px);font-weight:900;text-transform:uppercase}
+.contents .d{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+
+/* ===== TIMELINE ===== */
+.career{background:#fff}
+.jobs{display:grid;gap:0;margin-top:36px;border-top:2px solid var(--black)}
+.job{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid #e3e3e3}
+.job .when{font-family:"Courier New",monospace;font-size:13px;line-height:1.7;color:#444}
+.job h3{font-size:22px;margin-bottom:6px}
+.job p{margin:0;color:#3c3c3c;max-width:620px}
+.job .tag{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;padding:5px 10px;border:1px solid #111;border-radius:999px}
+
+/* ===== PROJECT CARDS / MOCKUPS ===== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+.card{border:1px solid #ddd;background:#fff;display:flex;flex-direction:column}
+.card-body{padding:20px 22px 24px}
+.card-body h3{font-size:21px;margin-bottom:8px}
+.card-body p{margin:0;color:#3d3d3d;font-size:15px}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.card-meta span{font-size:12px;font-weight:700;padding:6px 10px;background:#f0f0ee;border-radius:999px}
+.card-link{margin-top:16px;display:inline-flex;align-items:center;min-height:38px;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.mock{overflow:hidden;font-size:12px}
+/* Kalunga mock */
+.mock-shop{background:#fff;border-bottom:1px solid #ddd}
+.mock-shop .bar{background:#111;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.mock-shop .bar b{font-size:14px;letter-spacing:.04em}
+.mock-shop .search{flex:1;background:#fff;color:#888;border-radius:3px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center}
+.mock-shop .search i{font-style:normal;background:var(--kalunga-orange);color:#fff;padding:3px 9px;border-radius:2px;font-weight:700}
+.mock-shop .cols{display:grid;grid-template-columns:86px 1fr;min-height:150px}
+.mock-shop .side{border-right:1px solid #eee;padding:10px;color:#666;line-height:2}
+.mock-shop .prods{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px}
+.prod{border:1px solid #eee;padding:8px}
+.prod .thumb{height:44px;background:linear-gradient(135deg,#e8edf7,#cfd9ec);margin-bottom:6px}
+.prod .price{font-weight:900;color:#111}
+.prod .buy{background:var(--kalunga-blue);color:#fff;text-align:center;padding:5px;margin-top:5px;font-weight:700;border-radius:2px}
+/* Fast Shop mock */
+.mock-fast{background:#000;color:#fff;border-bottom:1px solid #222}
+.mock-fast .yellow{background:var(--fast-yellow);color:#000;padding:16px;display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center}
+.mock-fast .yellow b{font-size:19px;line-height:1.15;display:block}
+.mock-fast .yellow span{font-size:12px;font-weight:700}
+.cam{height:76px;background:#fff;border-radius:8px;position:relative}
+.cam::before{content:"";position:absolute;inset:16px 18px;background:#222;border-radius:50%}
+.cam::after{content:"";position:absolute;top:8px;left:10px;width:18px;height:8px;background:#bbb;border-radius:2px}
+.mock-fast .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.mock-fast .cell{background:#171717;padding:12px;line-height:1.5}
+.mock-fast .cell b{display:block;font-size:14px}
+.mock-fast .cell span{color:#aaa;font-size:12px}
+/* Landing partners */
+.mock-land{background:#101014;color:#fff;border-bottom:1px solid #222;padding:16px;display:grid;gap:10px}
+.brand-row{display:flex;gap:10px}
+.brand{flex:1;padding:14px 10px;text-align:center;font-weight:900;letter-spacing:.06em;font-size:14px}
+.brand.lg{background:#0f9d58}.brand.hx{background:#c8102e}.brand.ss{background:#1428a0}
+.mock-land .hoverbox{border:1px dashed rgba(255,255,255,.5);padding:12px;color:#ccc;line-height:1.6}
+.mock-land .hoverbox b{color:#fff}
+/* Wireframe mock */
+.mock-wire{background:#e9e9e9;border-bottom:1px solid #ccc;padding:16px;display:grid;gap:10px;color:#555}
+.wf{border:1.5px solid #999;background:#f5f5f5;padding:10px}
+.wf.hero{height:86px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.wf .line{height:8px;background:#bbb}
+.wf .line.short{width:55%}.wf .line.btn{width:110px;height:16px;background:#888}
+.wf.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:none;background:transparent;padding:0}
+.wf.cols div{border:1.5px solid #999;background:#f5f5f5;height:52px;padding:6px}
+.wf.cols i{display:block;width:16px;height:16px;border:1.5px solid #999;border-radius:50%;margin-bottom:5px}
+/* Cactus final mock */
+.mock-cactus{background:var(--cactus-deep);color:#f3ead6;border-bottom:1px solid #000;padding:18px}
+.mock-cactus .serif{font-family:Georgia,'Times New Roman',serif;font-size:22px;color:var(--gold);line-height:1.2}
+.mock-cactus p{color:#cfe0d4;font-size:12px;line-height:1.6;margin:8px 0 12px}
+.phones{display:flex;gap:10px;margin-top:12px}
+.phone{flex:1;max-width:110px;height:150px;border:2px solid var(--gold);border-radius:14px;background:#0d4a30;padding:10px 8px;font-size:10px;color:#e9f2e4;line-height:1.5}
+.phone b{color:var(--gold);display:block;font-size:11px;margin-bottom:4px}
+
+/* ===== CASE STUDY ===== */
+.case{background:var(--cactus-deep);color:#eef3ec}
+.case h2{color:#fff}
+.case h2 em{font-family:Georgia,serif;font-style:italic;color:var(--gold);font-weight:400}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:36px}
+.case-box{border:1px solid rgba(201,168,106,.45);padding:22px}
+.case-box h3{color:var(--gold);font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px;font-family:"Courier New",monospace}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw{height:74px;padding:8px;font-size:11px;font-weight:700;display:flex;align-items:flex-end}
+.type-serif{font-family:Georgia,serif;font-size:30px;color:#fff;line-height:1.2}
+.type-sans{font-size:15px;color:#cfe0d4;line-height:1.7;margin-top:12px}
+.steps{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.step{border-top:3px solid var(--gold);padding-top:12px}
+.step b{display:block;color:#fff;margin-bottom:6px}
+.step p{margin:0;color:#c4d4c8;font-size:14px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.svc div{background:#0d2f21;border:1px solid rgba(255,255,255,.12);padding:16px;font-size:14px;color:#dce9dd;line-height:1.55}
+.svc b{display:block;color:var(--gold);margin-bottom:5px}
+
+/* ===== SKILLS ===== */
+.skills{background:#fff}
+.skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.skill-cols h3{font-size:16px;border-bottom:3px solid var(--black);padding-bottom:10px;margin-bottom:12px}
+.skill-cols ul{list-style:none;margin:0;padding:0;line-height:2.1;color:#333;font-size:15px}
+
+/* ===== CLOSING ===== */
+.closing{background:var(--black);color:#fff;text-align:left}
+.closing h2{font-size:clamp(36px,7vw,76px);text-transform:uppercase}
+.closing p{color:#c9c9c9;max-width:520px}
+.contact-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.contact-row a{min-height:44px;display:inline-flex;align-items:center;padding:10px 18px;border:1px solid #fff;text-decoration:none;font-weight:800;font-size:14px}
+.contact-row a.solid{background:var(--kalunga-orange);border-color:var(--kalunga-orange);color:#000}
+footer{background:var(--black);color:#777;border-top:1px solid #222;padding:22px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+@media(max-width:820px){
+  .intro-grid,.grid,.case-grid{grid-template-columns:1fr}
+  .facts,.steps,.svc,.skill-cols{grid-template-columns:1fr 1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+  .contents .d{display:none}
+}
+@media(max-width:520px){.facts,.steps,.svc,.skill-cols{grid-template-columns:1fr}.swatches{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="stage" id="stage">
+  <div class="glow"></div>
+  <canvas id="cloth" aria-label="Tecido holográfico interativo com o nome Fabiano Soares"></canvas>
+  <div class="poster">FABIANO SOARES<br>WEB DESIGNER SÊNIOR<br>UI DESIGNER</div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+  <div class="hero-ui">
+    <div class="hero-top">
+      <span>Portfólio — São Paulo, Brasil</span>
+      <a href="https://www.behance.net/fabianosoares" target="_blank" rel="noopener">Behance ↗</a>
+    </div>
+    <div class="hero-bottom">
+      <h1>Fabiano <span>Soares</span></h1>
+      <p class="hero-role">Web Designer Sênior · UI Designer</p>
+      <p class="hero-sub">Mais de 15 anos em e-commerce, campanhas e landing pages. Kalunga, Fast Shop e Kalendae.</p>
+      <nav class="hero-tags" aria-label="Seções">
+        <a href="#ecommerce">E-commerce</a>
+        <a href="#landing">Landing pages</a>
+        <a href="#uiux">UI / UX</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- INTRO -->
+<section class="intro sec-pad" id="sobre">
+  <div class="wrap intro-grid">
+    <div class="mono-card dashed">
+      <div class="fs">FS</div>
+      <div class="loc">Fabiano Almeida Soares<br>São Paulo — SP<br>Metrô Vila Sônia, linha 4</div>
+    </div>
+    <div>
+      <p class="lead">Comecei como web designer júnior na Kalunga em 2009 e cheguei a sênior na mesma empresa.</p>
+      <p>Depois fui web designer sênior na Fast Shop, com campanhas, landing pages, hotsites e e-mail marketing. Em 2025, na Kalendae, fiz o site e a landing page da Cactus Gaming em WordPress com Elementor.</p>
+      <p>Trabalho com Figma, pacote Adobe avançado, HTML, CSS e IA como apoio criativo.</p>
+      <div class="facts">
+        <div class="fact"><b>15+</b><span>anos de experiência em design digital</span></div>
+        <div class="fact"><b>12</b><span>anos na Kalunga, de júnior a sênior</span></div>
+        <div class="fact"><b>3</b><span>empresas: Kalunga, Fast Shop e Kalendae</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENTS -->
+<section class="contents sec-pad">
+  <div class="wrap">
+    <h2>Conteúdo</h2>
+    <ol>
+      <li><a href="#sobre"><span class="n">01</span><span class="t">Sobre</span><span class="d">Trajetória e ferramentas</span></a></li>
+      <li><a href="#carreira"><span class="n">02</span><span class="t">Carreira</span><span class="d">Kalunga, Fast Shop e Kalendae</span></a></li>
+      <li><a href="#ecommerce"><span class="n">03</span><span class="t">E-commerce</span><span class="d">Kalunga.com e Fast Shop</span></a></li>
+      <li><a href="#landing"><span class="n">04</span><span class="t">Landing Pages</span><span class="d">HTML, CSS e parceiros</span></a></li>
+      <li><a href="#uiux"><span class="n">05</span><span class="t">UI / UX</span><span class="d">Wireframes no Figma</span></a></li>
+      <li><a href="#case"><span class="n">06</span><span class="t">Case Cactus Gaming</span><span class="d">Do wireframe à página final</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section class="career sec-pad" id="carreira">
+  <div class="wrap">
+    <h2>Carreira</h2>
+    <div class="jobs">
+      <article class="job">
+        <div class="when">MAI — DEZ 2025<br>Kalendae</div>
+        <div><h3>Web Designer — projeto Cactus Gaming</h3><p>Site institucional e landing pages em WordPress com Elementor. Interfaces responsivas, UX, Figma, newsletters e IA como apoio criativo.</p><span class="tag">WordPress · Elementor · Figma</span></div>
+      </article>
+      <article class="job">
+        <div class="when">ABR 2022 — MAR 2024<br>Fast Shop</div>
+        <div><h3>Web Designer Sênior</h3><p>Campanhas, landing pages, hotsites, e-mail marketing, mídia online, redes sociais e peças em HTML5.</p><span class="tag">Campanhas · HTML5 · E-mail marketing</span></div>
+      </article>
+      <article class="job">
+        <div class="when">SET 2009 — JAN 2022<br>Kalunga</div>
+        <div><h3>Web Designer — de Júnior a Sênior</h3><p>E-commerce, campanhas, páginas, banners e comunicação visual online por mais de 12 anos.</p><span class="tag">E-commerce · Campanhas · Banners</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- E-COMMERCE DIVIDER -->
+<section class="divider" id="ecommerce">
+  <div class="wrap">
+    <p class="k c-orange">03 — E-commerce</p>
+    <h2>Lojas, campanhas <span class="c-blue">e produtos</span></h2>
+    <p>Páginas de produto, kits e campanhas de varejo na Kalunga e na Fast Shop.</p>
+  </div>
+</section>
+
+<section style="background:#fafafa" class="sec-pad">
+  <div class="wrap">
+    <div class="grid">
+      <article class="card">
+        <div class="mock mock-shop" aria-hidden="true">
+          <div class="bar"><b>KALUNGA</b><div class="search">Buscar produto <i>Buscar</i></div></div>
+          <div class="cols">
+            <div class="side">Informática<br>Papelaria<br>Escritório<br>Games<br>Áudio</div>
+            <div class="prods">
+              <div class="prod"><div class="thumb"></div>Notebook<div class="price">R$ — à vista</div><div class="buy">Comprar</div></div>
+              <div class="prod"><div class="thumb"></div>Kit escritório<div class="price">R$ — à vista</div><div class="buy">Comprar</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>E-commerce Kalunga.com</h3>
+          <p>Quinze capturas de página inteira de produtos e kits. Cabeçalho preto da loja, busca com botão laranja, preços e botão azul de compra, menu lateral de categorias sobre fundo branco.</p>
+          <div class="card-meta"><span>10 set 2021</span><span>Páginas de produto</span><span>Kits e bundles</span></div>
+          <a class="card-link" href="https://www.behance.net/fabianosoares" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="mock mock-fast" aria-hidden="true">
+          <div class="yellow"><div><b>Câmera instantânea</b><span>Banner com oferta de cashback</span></div><div class="cam"></div></div>
+          <div class="row">
+            <div class="cell"><b>Ar-condicionado</b><span>Peça de campanha</span></div>
+            <div class="cell"><b>E-mail marketing</b><span>Peça de operadora</span></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>E-commerce Fast Shop</h3>
+          <p>Compilação de peças reais de campanha e e-commerce: eletrônicos, câmera instantânea em banner amarelo com cashback, ar-condicionado e e-mail marketing. Fotos de produto bem iluminadas e tipografia sans-serif forte.</p>
+          <div class="card-meta"><span>4 mar 2024</span><span>Projeto mais visto</span><span>Campanhas</span></div>
+          <a class="card-link" href="https://www.behance.net/fabianosoares" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LANDING DIVIDER -->
+<section class="divider" id="landing">
+  <div class="wrap">
+    <p class="k c-yellow">04 — Landing Pages</p>
+    <h2>Páginas em <span class="c-orange">HTML e CSS</span></h2>
+    <p>Páginas para parceiros da Kalunga e páginas de campanha da Fast Shop.</p>
+  </div>
+</section>
+
+<section style="background:#fff" class="sec-pad">
+  <div class="wrap">
+    <div class="grid">
+      <article class="card">
+        <div class="mock mock-land" aria-hidden="true">
+          <div class="brand-row"><div class="brand lg">LOGITECH</div><div class="brand hx">HYPERX</div><div class="brand ss">SAMSUNG</div></div>
+          <div class="hoverbox"><b>Animação em CSS no hover.</b><br>Uma das páginas muda ao passar o mouse, feita só com HTML e CSS.</div>
+        </div>
+        <div class="card-body">
+          <h3>Landing Pages | HTML | CSS</h3>
+          <p>Páginas para os parceiros Logitech, HyperX e Samsung na Kalunga, e uma página com animação de hover em CSS.</p>
+          <div class="card-meta"><span>10 set 2021</span><span>HTML</span><span>CSS</span></div>
+          <a class="card-link" href="https://www.behance.net/fabianosoares" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-body" style="display:flex;flex-direction:column;justify-content:center;min-height:100%">
+          <h3>O que essas páginas tinham em comum</h3>
+          <p style="margin-bottom:12px">Produto em destaque no topo, oferta clara e botão de ação visível sem rolar a página.</p>
+          <p>Na Fast Shop, o mesmo formato virou hotsites de campanha, peças de mídia online e e-mails marketing em HTML5.</p>
+          <div class="card-meta"><span>Hotsites</span><span>Mídia online</span><span>Redes sociais</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- UIUX DIVIDER -->
+<section class="divider" id="uiux">
+  <div class="wrap">
+    <p class="k c-green">05 — UI / UX</p>
+    <h2>Primeiro o <span class="c-gold">wireframe</span>, depois a página</h2>
+    <p>Estrutura em baixa fidelidade no Figma antes de qualquer cor.</p>
+  </div>
+</section>
+
+<section style="background:#fafafa" class="sec-pad">
+  <div class="wrap">
+    <div class="grid">
+      <article class="card">
+        <div class="mock mock-wire" aria-hidden="true">
+          <div class="wf hero"><div class="line short"></div><div class="line"></div><div class="line btn"></div></div>
+          <div class="wf cols"><div><i></i><div class="line"></div></div><div><i></i><div class="line"></div></div><div><i></i><div class="line"></div></div></div>
+        </div>
+        <div class="card-body">
+          <h3>Wireframes Figma IA</h3>
+          <p>Wireframes de baixa fidelidade, só no Figma, da página da Cactus Gaming. Cinza, preto e branco: hero, seção de apresentação, ícones e blocos de texto, sem cor final.</p>
+          <div class="card-meta"><span>26 mar 2026</span><span>Figma</span><span>Baixa fidelidade</span></div>
+          <a class="card-link" href="https://www.behance.net/fabianosoares" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="mock mock-cactus" aria-hidden="true">
+          <div class="serif">Cactus Gaming</div>
+          <p>Página final escura, verde profundo com dourado e títulos em serifada.</p>
+          <div class="phones"><div class="phone"><b>App</b>Tela do aplicativo no celular</div><div class="phone"><b>Serviços</b>Seis cartões de serviços</div></div>
+        </div>
+        <div class="card-body">
+          <h3>Land Page — Cactus Gaming</h3>
+          <p>Página de captação de leads feita na Kalendae. Figma, WordPress e Elementor Pro. Seis cartões de serviços na parte escura e três cartões de benefícios na seção clara.</p>
+          <div class="card-meta"><span>26 mar 2026</span><span>WordPress</span><span>Elementor Pro</span></div>
+          <a class="card-link" href="https://www.behance.net/fabianosoares" target="_blank" rel="noopener">Ver no Behance ↗</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CASE -->
+<section class="case sec-pad" id="case">
+  <div class="wrap">
+    <p style="font-family:'Courier New',monospace;letter-spacing:.22em;font-size:12px;color:var(--gold);margin:0 0 12px">06 — CASE</p>
+    <h2>Cactus Gaming: <em>do wireframe à captação de leads</em></h2>
+    <div class="steps">
+      <div class="step"><b>1. Wireframe no Figma</b><p>Hero, apresentação, ícones e blocos de texto em cinza, preto e branco.</p></div>
+      <div class="step"><b>2. Página no Elementor</b><p>Montagem em WordPress com Elementor Pro, responsiva para celular e desktop.</p></div>
+      <div class="step"><b>3. Captação de leads</b><p>Formulário como ação principal da página, com celulares mostrando o app.</p></div>
+    </div>
+    <div class="svc">
+      <div><b>Parte escura</b>Verde profundo com dourado, títulos em serifada e seis cartões de serviços.</div>
+      <div><b>Parte clara</b>Três cartões de benefícios em fundo claro, depois da área de serviços.</div>
+      <div><b>Projeto Kalendae</b>Maio a dezembro de 2025, junto do site institucional da mesma marca.</div>
+    </div>
+    <div class="case-grid">
+      <div class="case-box">
+        <h3>Paleta do case</h3>
+        <div class="swatches">
+          <div class="sw" style="background:#06231a;color:#c9a86a">Verde profundo</div>
+          <div class="sw" style="background:#0a3524;color:#fff">Verde</div>
+          <div class="sw" style="background:#c9a86a;color:#000">Dourado</div>
+          <div class="sw" style="background:#f4f1ea;color:#000">Claro</div>
+        </div>
+      </div>
+      <div class="case-box">
+        <h3>Tipografia do case</h3>
+        <div class="type-serif">Títulos em serifada, em dourado sobre verde.</div>
+        <div class="type-sans">Texto corrido e cartões em sans-serif, com leitura direta no celular e no desktop.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills sec-pad">
+  <div class="wrap">
+    <h2>Ferramentas</h2>
+    <div class="skill-cols">
+      <div><h3>Design</h3><ul><li>Figma — avançado</li><li>Photoshop — avançado</li><li>Illustrator — avançado</li><li>InDesign — avançado</li></ul></div>
+      <div><h3>Web</h3><ul><li>HTML e CSS</li><li>WordPress</li><li>Elementor</li><li>HTML5 para campanhas</li></ul></div>
+      <div><h3>Vídeo e IA</h3><ul><li>Premiere — avançado</li><li>After Effects — avançado</li><li>Lovable, ChatGPT e Gemini</li><li>Google AI Studio e IA do Figma</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing sec-pad" id="contato">
+  <div class="wrap">
+    <h2>Obrigado pela visita</h2>
+    <p>Estou disponível para início imediato em vagas de web designer e UI designer — remoto, híbrido ou presencial em São Paulo.</p>
+    <div class="contact-row">
+      <a class="solid" href="mailto:fabianosoaresalmeida1@gmail.com">fabianosoaresalmeida1@gmail.com</a>
+      <a href="tel:+5511970412178">11 97041-2178</a>
+      <a href="https://www.linkedin.com/in/fabianoasoares" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.behance.net/fabianosoares" target="_blank" rel="noopener">Behance ↗</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Fabiano Almeida Soares — Web Designer Sênior / UI Designer</span><span>São Paulo, Brasil</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+(function(){
+  var stage=document.getElementById('stage'), canvas=document.getElementById('cloth');
+  function webglOK(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}catch(e){return false;}}
+  if(!window.THREE||!webglOK()){stage.classList.add('no-webgl');return;}
+
+  /* ---- foil texture: Courier New, 30px caps ---- */
+  var tc=document.createElement('canvas'); tc.width=1024; tc.height=1024;
+  var g=tc.getContext('2d');
+  g.fillStyle='#1e232f'; g.fillRect(0,0,1024,1024);
+  var inks=['#1c0a34','#5c262a','#941c52'];
+  var lines=['FABIANO SOARES','WEB DESIGNER','UI DESIGNER','E-COMMERCE','LANDING PAGES','KALUNGA','FAST SHOP','KALENDAE','CACTUS GAMING','FIGMA HTML CSS','SAO PAULO','PORTFOLIO'];
+  g.font='700 30px "Courier New", monospace'; g.textBaseline='top';
+  for(var y=0,i=0;y<1024;y+=64){
+    for(var x=-40;x<1024;x+=430,i++){
+      g.save(); g.globalAlpha=0.76+((i*37)%7)*0.01; g.fillStyle=inks[i%3];
+      g.fillText(lines[i%lines.length], x+((y/64)%2)*60, y+14); g.restore();
+    }
+  }
+  g.globalAlpha=0.9; g.strokeStyle='#7cbc54'; g.lineWidth=3;
+  for(var s=0;s<8;s++){var sx=80+((s*173)%880), sy=70+((s*251)%880); g.strokeRect(sx,sy,54,38); g.fillStyle='#7cbc54'; g.font='700 16px "Courier New", monospace'; g.fillText('FS',sx+14,sy+11);}
+  var tex=new THREE.CanvasTexture(tc); tex.wrapS=tex.wrapT=THREE.RepeatWrapping; tex.anisotropy=4;
+
+  var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(32,1,0.1,100);
+
+  var uniforms={ map:{value:tex}, uTime:{value:0} };
+  var mat=new THREE.ShaderMaterial({
+    uniforms:uniforms, side:THREE.DoubleSide, transparent:true,
+    vertexShader:[
+      'varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec3 vWp;',
+      'void main(){ vUv=uv; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); vWp=mv.xyz; gl_Position=projectionMatrix*mv; }'
+    ].join('\n'),
+    fragmentShader:[
+      'uniform sampler2D map; uniform float uTime;',
+      'varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying vec3 vWp;',
+      'vec3 wash(float t){',
+      '  vec3 c1=vec3(0.11,0.04,0.20); vec3 c2=vec3(0.36,0.15,0.16); vec3 c3=vec3(0.58,0.11,0.32); vec3 c4=vec3(0.13,0.35,0.65);',
+      '  vec3 col=mix(c1,c2,smoothstep(0.0,0.38,t)); col=mix(col,c3,smoothstep(0.38,0.72,t)); col=mix(col,c4,smoothstep(0.72,1.0,t)); return col; }',
+      'void main(){',
+      '  vec4 print=texture2D(map, vUv);',
+      '  float ndv=clamp(dot(normalize(vN), normalize(vV)),0.0,1.0);',
+      '  float fres=pow(1.0-ndv,2.4);',
+      '  float band=sin((vUv.x*3.1+vUv.y*2.3+fres*2.6)*3.14159);',
+      '  float t1=fract(0.5+0.5*band); float t2=fract(t1+0.33); float t3=fract(t1+0.66);',
+      '  vec3 holo=(wash(t1)+wash(t2)+wash(t3))/3.0;',
+      '  float film=sin(fres*22.0+uTime*0.15)*0.5+0.5;',
+      '  vec3 foil=vec3(0.118,0.137,0.184);',
+      '  vec3 col=mix(foil, print.rgb, 0.80);',
+      '  col+=holo*0.06; col+=holo*fres*0.55; col+=vec3(0.49,0.74,0.33)*film*fres*0.10;',
+      '  float glint=pow(max(dot(reflect(-normalize(vec3(0.4,0.7,0.6)),normalize(vN)),normalize(vV)),0.0),48.0);',
+      '  col+=vec3(1.0)*glint*0.7;',
+      '  gl_FragColor=vec4(col,1.0); }'
+    ].join('\n')
+  });
+
+  var N=42, W=3.4, H=2.35, count=N*N;
+  var geo=new THREE.PlaneGeometry(W,H,N-1,N-1);
+  var posAttr=geo.attributes.position;
+  var cur=new Float32Array(count*3), prev=new Float32Array(count*3), orig=new Float32Array(count*3);
+
+  /* frame one already draped: 11 summed waves */
+  var waves=[];
+  for(var w=0;w<11;w++){waves.push([1.7+w*0.83, 1.3+w*0.61, 0.055+0.028*Math.sin(w*1.7), w*1.93]);}
+  function drapeZ(u,v){
+    var z=0; for(var k=0;k<11;k++){var wv=waves[k]; z+=Math.sin(u*wv[0]+v*wv[1]+wv[3])*wv[2];}
+    z+=Math.cos(u*2.2-0.6)*0.10*(1-Math.abs(v)*0.4);
+    return z;
+  }
+  function resetCloth(){
+    for(var j=0;j<N;j++)for(var i2=0;i2<N;i2++){
+      var idx=j*N+i2, u=(i2/(N-1))*2-1, v=(j/(N-1))*2-1;
+      var x=u*W/2, y=-v*H/2, z=drapeZ(u,v);
+      cur[idx*3]=x; cur[idx*3+1]=y; cur[idx*3+2]=z;
+      prev[idx*3]=x; prev[idx*3+1]=y; prev[idx*3+2]=z;
+      orig[idx*3]=x; orig[idx*3+1]=y; orig[idx*3+2]=z;
+    }
+    syncGeo();
+  }
+  function syncGeo(){
+    for(var i3=0;i3<count;i3++){posAttr.setXYZ(i3,cur[i3*3],cur[i3*3+1],cur[i3*3+2]);}
+    posAttr.needsUpdate=true; geo.computeVertexNormals();
+  }
+  var mesh=new THREE.Mesh(geo,mat); scene.add(mesh);
+
+  /* constraints */
+  var cons=[], rest=[];
+  function addC(a,b){cons.push(a,b); var dx=orig[a*3]-orig[b*3],dy=orig[a*3+1]-orig[b*3+1],dz=orig[a*3+2]-orig[b*3+2]; rest.push(Math.sqrt(dx*dx+dy*dy+dz*dz));}
+  for(var j2=0;j2<N;j2++)for(var i4=0;i4<N;i4++){var id=j2*N+i4; if(i4<N-1)addC(id,id+1); if(j2<N-1)addC(id,id+N);}
+  var consArr=new Int32Array(cons), nCons=rest.length;
+
+  /* camera orbit state */
+  var az=0.25, pol=0.12, tAz=0.25, tPol=0.12, dist=5.4, tDist=5.4;
+  function placeCamera(t){
+    az+=(tAz-az)*0.084; pol+=(tPol-pol)*0.084; dist+=(tDist-dist)*0.084;
+    var bobY=Math.sin(t*(Math.PI*2/70))*0.09;
+    camera.position.set(Math.sin(az)*Math.cos(pol)*dist, Math.sin(pol)*dist+bobY, Math.cos(az)*Math.cos(pol)*dist);
+    camera.lookAt(0,0,0);
+  }
+
+  /* grab state */
+  var grabbing=false, grabI=-1, grabJ=-1, grabPlane=new THREE.Plane(), grabTarget=new THREE.Vector3(), lastTarget=new THREE.Vector3(), grabVel=new THREE.Vector3(), hasTarget=false;
+  var ray=new THREE.Raycaster(), ptr=new THREE.Vector2();
+  var orbitDrag=false, lastPX=0, lastPY=0, lastTap=0, downTime=0;
+
+  function setPtr(e){var r=canvas.getBoundingClientRect(); ptr.x=((e.clientX-r.left)/r.width)*2-1; ptr.y=-((e.clientY-r.top)/r.height)*2+1;}
+  function planePoint(out){
+    ray.setFromCamera(ptr,camera);
+    return ray.ray.intersectPlane(grabPlane,out);
+  }
+  canvas.addEventListener('pointerdown',function(e){
+    var now=performance.now();
+    if(now-lastTap<300){resetCloth(); tAz=0.25; tPol=0.12; tDist=5.4; lastTap=0; return;}
+    lastTap=now; downTime=now;
+    canvas.setPointerCapture(e.pointerId);
+    lastPX=e.clientX; lastPY=e.clientY;
+    if(e.button===2||e.altKey){orbitDrag=true; return;}
+    setPtr(e); ray.setFromCamera(ptr,camera);
+    var hits=ray.intersectObject(mesh);
+    var pnt;
+    if(hits.length){pnt=hits[0].point;}else{
+      var nrm=new THREE.Vector3(); camera.getWorldDirection(nrm);
+      grabPlane.setFromNormalAndCoplanarPoint(nrm,new THREE.Vector3(0,0,0));
+      pnt=new THREE.Vector3(); if(!planePoint(pnt))return;
+    }
+    /* nearest particle */
+    var best=1e9, bi=0;
+    for(var i5=0;i5<count;i5++){var dx=cur[i5*3]-pnt.x,dy=cur[i5*3+1]-pnt.y,dz=cur[i5*3+2]-pnt.z,d=dx*dx+dy*dy+dz*dz; if(d<best){best=d;bi=i5;}}
+    grabI=bi%N; grabJ=Math.floor(bi/N);
+    var nrm2=new THREE.Vector3(); camera.getWorldDirection(nrm2);
+    grabPlane.setFromNormalAndCoplanarPoint(nrm2,pnt);
+    grabTarget.copy(pnt); lastTarget.copy(pnt); grabVel.set(0,0,0); hasTarget=true; grabbing=true;
+    canvas.classList.add('grabbing');
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(orbitDrag){tAz-=(e.clientX-lastPX)*0.005*0.30*3.3; tPol+=(e.clientY-lastPY)*0.005*0.30*3.3; tPol=Math.max(-0.6,Math.min(0.6,tPol)); lastPX=e.clientX; lastPY=e.clientY; return;}
+    if(!grabbing)return;
+    setPtr(e); var p=new THREE.Vector3();
+    if(planePoint(p)){grabVel.copy(p).sub(lastTarget); lastTarget.copy(grabTarget); grabTarget.copy(p); hasTarget=true;}
+  });
+  function endGrab(){
+    if(grabbing){
+      /* flick on release: momentum into previous positions */
+      for(var dj=-2;dj<=2;dj++)for(var di=-2;di<=2;di++){
+        var ii=grabI+di, jj=grabJ+dj; if(ii<0||jj<0||ii>=N||jj>=N)continue;
+        var wgt=Math.exp(-(di*di+dj*dj)/(2*1.2*1.2)), id2=(jj*N+ii)*3;
+        prev[id2]-=grabVel.x*wgt*0.9; prev[id2+1]-=grabVel.y*wgt*0.9; prev[id2+2]-=grabVel.z*wgt*0.9;
+      }
+    }
+    grabbing=false; orbitDrag=false; canvas.classList.remove('grabbing');
+  }
+  canvas.addEventListener('pointerup',endGrab);
+  canvas.addEventListener('pointercancel',endGrab);
+  canvas.addEventListener('contextmenu',function(e){e.preventDefault();});
+  canvas.addEventListener('wheel',function(e){e.preventDefault(); tDist=Math.max(2.8,Math.min(8.8,tDist+e.deltaY*0.004));},{passive:false});
+
+  function step(){
+    var i, idx;
+    for(i=0;i<count;i++){
+      idx=i*3;
+      var x=cur[idx],y=cur[idx+1],z=cur[idx+2];
+      var vx=(x-prev[idx])*0.972, vy=(y-prev[idx+1])*0.972, vz=(z-prev[idx+2])*0.972;
+      prev[idx]=x; prev[idx+1]=y; prev[idx+2]=z;
+      cur[idx]=x+vx+(orig[idx]-x)*0.0016;
+      cur[idx+1]=y+vy+(orig[idx+1]-y)*0.0016;
+      cur[idx+2]=z+vz+(orig[idx+2]-z)*0.0016;
+    }
+    if(grabbing&&hasTarget){
+      for(var dj=-2;dj<=2;dj++)for(var di=-2;di<=2;di++){
+        var ii=grabI+di, jj=grabJ+dj; if(ii<0||jj<0||ii>=N||jj>=N)continue;
+        var wgt=Math.exp(-(di*di+dj*dj)/(2*1.2*1.2)), id2=(jj*N+ii)*3;
+        var l=0.31*wgt;
+        cur[id2]+=(grabTarget.x-cur[id2])*l;
+        cur[id2+1]+=(grabTarget.y-cur[id2+1])*l;
+        cur[id2+2]+=(grabTarget.z-cur[id2+2])*l;
+      }
+    }
+    for(var pass=0;pass<6;pass++){
+      for(var c=0;c<nCons;c++){
+        var a=consArr[c*2]*3, b=consArr[c*2+1]*3;
+        var dx=cur[b]-cur[a], dy=cur[b+1]-cur[a+1], dz=cur[b+2]-cur[a+2];
+        var d=Math.sqrt(dx*dx+dy*dy+dz*dz)||0.0001, diff=(d-rest[c])/d*0.22;
+        var ox=dx*diff*0.5, oy=dy*diff*0.5, oz=dz*diff*0.5;
+        cur[a]+=ox; cur[a+1]+=oy; cur[a+2]+=oz;
+        cur[b]-=ox; cur[b+1]-=oy; cur[b+2]-=oz;
+      }
+    }
+  }
+
+  function resize(){
+    var w=stage.clientWidth, h=stage.clientHeight;
+    renderer.setSize(w,h,false);
+    camera.aspect=w/h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize',resize);
+  resetCloth(); resize(); placeCamera(0);
+
+  var hidden=false;
+  document.addEventListener('visibilitychange',function(){hidden=document.hidden;});
+  var last=performance.now(), acc=0, STEP=1000/60;
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(hidden){last=now; return;}
+    var dt=now-last; last=now; if(dt>250)dt=250; acc+=dt;
+    var n=0;
+    while(acc>=STEP&&n<3){step(); acc-=STEP; n++;}
+    if(n===3)acc=0;
+    tAz+=0.00006*16.7;
+    uniforms.uTime.value=now/1000;
+    placeCamera(now/1000);
+    syncGeo();
+    renderer.render(scene,camera);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
